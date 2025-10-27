@@ -1,0 +1,425 @@
+<!doctype html>
+<!--
+  Modern Animated Portfolio
+  Author: Qurbonboyev Jayhunbek
+  File: index.html
+  How to use: save as index.html and open in browser. For contact form you can connect a backend or use Formspree/EmailJS.
+-->
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Qurbonboyev Jayhunbek — Portfolio</title>
+  <meta name="description" content="Qurbonboyev Jayhunbek - zamonaviy frontend developer portfolio. Loyihalar: AnsorMed, Calcylator, To Do, Telegram, Instagram, YouTube." />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #081021;
+      --bg-2: #0f2a44;
+      --accent: #00d4ff;
+      --accent-2: #7b61ff;
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.03);
+      --text: #e6f0ff;
+      --muted: #a7b3c9;
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter, Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--bg-1), var(--bg-2));
+      color:var(--text);overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+
+    /* --- top nav --- */
+    .nav{
+      position:fixed;left:0;right:0;top:18px;display:flex;align-items:center;justify-content:space-between;padding:10px 26px;z-index:60;
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{
+      width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#021124;box-shadow:0 6px 30px rgba(11,37,70,0.6);
+    }
+    .brand h4{margin:0;font-size:14px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;opacity:0.95}
+    .nav-links a:hover{background:var(--glass);transform:translateY(-3px)}
+
+    .btn-ghost{padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:transparent}
+
+    /* --- hero --- */
+    .hero{min-height:100vh;display:grid;grid-template-columns:1fr 460px;gap:32px;align-items:center;padding:120px 6vw 80px;position:relative;}
+    .hero-left{max-width:760px}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#021124;font-weight:700;margin-bottom:18px}
+    h1{font-size:48px;line-height:1.02;margin:0 0 18px}
+    .lead{color:var(--muted);font-size:18px;margin-bottom:24px}
+
+    .cta-row{display:flex;gap:14px;align-items:center}
+    .primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:12px 18px;border-radius:12px;color:#021124;font-weight:700;border:none;cursor:pointer}
+    .secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;color:var(--text);cursor:pointer}
+
+    /* cards right */
+    .hero-right{position:relative}
+    .card-spark{background:linear-gradient(180deg,rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:20px;padding:20px;backdrop-filter:blur(6px);box-shadow:0 12px 40px rgba(2,10,24,0.6)}
+    .stats{display:flex;gap:14px;flex-direction:column}
+    .stat{display:flex;align-items:center;gap:12px}
+    .stat .num{font-weight:700;font-size:20px;color:var(--accent)}
+    .tiny{color:var(--muted);font-size:13px}
+
+    /* animated background shapes */
+    .shapes{position:absolute;inset:0;pointer-events:none;z-index:0}
+    .shape-1{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(60px);right:-100px;top:-80px;background:linear-gradient(90deg,var(--accent),var(--accent-2));opacity:0.18;transform:rotate(12deg)}
+    .shape-2{position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(60px);left:-120px;bottom:-80px;background:linear-gradient(90deg,#ff7eb6,#65d1f1);opacity:0.10}
+
+    /* projects grid */
+    .projects-section{padding:80px 6vw 120px}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .project-card{background:linear-gradient(180deg,var(--glass), var(--glass-2));padding:18px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;transition:transform .45s cubic-bezier(.2,.9,.23,1), box-shadow .3s}
+    .project-card:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(2,10,30,0.5)}
+    .project-card h3{margin:0 0 8px;color:var(--accent);font-size:18px}
+    .project-card p{margin:0;color:var(--muted);font-size:14px}
+    .project-tag{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.06);padding:6px 8px;border-radius:8px;font-size:12px}
+
+    /* modal */
+    .modal{position:fixed;inset:0;background:rgba(2,6,20,0.6);display:flex;align-items:center;justify-content:center;padding:28px;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+    .modal.open{opacity:1;pointer-events:auto}
+    .modal-card{width:min(920px,96%);background:linear-gradient(180deg,#021124, #072238);border-radius:16px;padding:24px;box-shadow:0 40px 90px rgba(2,10,30,0.7)}
+    .modal-top{display:flex;gap:16px;align-items:center}
+    .modal-img{width:160px;height:100px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));flex-shrink:0}
+    .modal-content h3{margin:0;color:var(--accent)}
+    .modal-body{margin-top:16px;color:var(--muted);line-height:1.6}
+    .modal-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:18px}
+
+    /* about */
+    .about{display:grid;grid-template-columns:1fr 360px;gap:36px;align-items:start;padding:80px 6vw}
+    .profile-card{background:linear-gradient(180deg,rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:18px;border-radius:14px}
+    .profile-pic{width:120px;height:120px;border-radius:20px;background:linear-gradient(90deg,var(--accent-2),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:800;color:#021124;font-size:26px;margin-bottom:12px}
+
+    /* contact footer */
+    footer.site-footer{padding:60px 6vw;background:linear-gradient(180deg,rgba(255,255,255,0.02), transparent);display:flex;gap:36px;align-items:flex-start;justify-content:space-between}
+    .socials{display:flex;gap:12px}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.03);text-decoration:none;color:var(--text)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding-top:100px}
+      .hero-right{order: -1}
+      .about{grid-template-columns:1fr}
+    }
+
+    /* small utilities */
+    .container{max-width:1200px;margin:0 auto}
+    .muted{color:var(--muted)}
+
+    /* tiny animated typing */
+    .typing{display:inline-block;border-right:2px solid rgba(255,255,255,0.12);padding-right:6px;animation:blink 1s step-end infinite}
+    @keyframes blink{50%{border-color:transparent}}
+
+    /* reveal animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
+
+  </style>
+</head>
+<body>
+
+  <div class="nav container">
+    <div class="brand">
+      <div class="logo">QJ</div>
+      <div>
+        <h4>Qurbonboyev Jayhunbek</h4>
+        <p class="muted">Frontend Developer & Creator</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#projects">Loyihalar</a>
+      <a href="#about">Haqqimda</a>
+      <a href="#contact">Bog'lanish</a>
+      <a class="btn-ghost" id="themeToggle">Dark</a>
+    </div>
+  </div>
+
+  <!-- animated shapes -->
+  <div class="shapes" aria-hidden="true">
+    <div class="shape-1"></div>
+    <div class="shape-2"></div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-left">
+        <span class="eyebrow">Salom, mening ismim</span>
+        <h1>Qurbonboyev Jayhunbek — <span style="color:var(--accent)">vazifalarga yechim</span> yaratuvchisi</h1>
+        <p class="lead">Men interaktiv web ilovalar va zamonaviy interfeyslar ishlab chiqaman. Loyihalarim orasida <strong>AnsorMed</strong>, <strong>Calcylator</strong>, <strong>To Do</strong>, <strong>Telegram</strong> botlari, <strong>Instagram</strong> va <strong>YouTube</strong> ishlari mavjud.</p>
+
+        <div class="cta-row">
+          <button class="primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Loyihalarga qarash</button>
+          <a class="secondary" href="#contact">Mendan aloqa</a>
+          <div style="margin-left:12px;color:var(--muted);font-weight:600">|</div>
+          <div style="margin-left:12px" class="muted">{ <span id="typed" class="typing">Frontend Developer</span> }</div>
+        </div>
+
+        <div style="margin-top:30px;display:flex;gap:10px;flex-wrap:wrap">
+          <div class="card-spark" style="width:220px">
+            <div style="font-size:13px;color:var(--muted)">Tajriba</div>
+            <div style="font-weight:800;font-size:20px;color:var(--accent)">3+ yil</div>
+          </div>
+          <div class="card-spark" style="width:220px">
+            <div style="font-size:13px;color:var(--muted)">Telegram kanali</div>
+            <div style="font-weight:800;font-size:20px;color:var(--accent)">@TEDDIYPUBGM1</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-right">
+        <div class="card-spark">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="tiny">Top loyihalar</div>
+              <div style="font-weight:800;font-size:20px">AnsorMed • Calcylator • To Do</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tiny">Kanal</div>
+              <div style="font-weight:800;font-size:20px">TEDDIY PUBGM</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+            <div style="width:72px;height:72px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#021124">A</div>
+            <div>
+              <div class="tiny">Ishlash uslubi</div>
+              <div style="font-weight:700">Foydalanuvchi markazli va tezkor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- projects -->
+    <section id="projects" class="projects-section container">
+      <h2 style="color:var(--accent);margin-bottom:18px">Loyihalarim</h2>
+      <p class="muted" style="margin-bottom:22px">Pastdagi karta ustiga bosib har bir loyiha haqida batafsil ko'rishingiz mumkin.</p>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- project cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- about -->
+    <section id="about" class="about">
+      <div>
+        <h2 style="color:var(--accent);margin-bottom:8px">Haqqimda</h2>
+        <p class="muted" style="margin-bottom:16px">Men front-end va interaktiv veb ilovalar ustida ishlayman. UX, animatsiyalar va tez yuklanadigan interfeyslar yaratishni yaxshi ko'raman.</p>
+
+        <div class="profile-card reveal">
+          <div style="display:flex;gap:18px;align-items:center">
+            <div class="profile-pic">QJ</div>
+            <div>
+              <div style="font-weight:800;font-size:18px">Qurbonboyev Jayhunbek</div>
+              <div class="tiny">Frontend Developer</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted)">
+            <p>Texnologiyalar: HTML, CSS, JavaScript, ES6+, React (basic), Telegram Bot, Payment integratsiyalari (Payme/Click) va responsive dizayn.</p>
+            <p style="margin-top:8px">Loyihalarim orasida: <strong>AnsorMed</strong> (tibbiy maslahat platformasi), <strong>Calcylator</strong> (hisoblash vositasi), <strong>To Do</strong> (vazifalar boshqaruvi), va bir nechta Telegram botlari.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <aside>
+        <div class="profile-card reveal">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="font-weight:700">Kontakt</div>
+            <div class="tiny">Email: <a href="mailto:youremail@example.com">youremail@example.com</a></div>
+            <div class="tiny">Telegram: <a href="https://t.me/TEDDIYPUBGM1" target="_blank">@TEDDIYPUBGM1</a></div>
+            <div style="margin-top:6px"><a class="primary" href="#contact">Xabar yozish</a></div>
+          </div>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="profile-card reveal">
+          <div style="font-weight:700;margin-bottom:6px">Ko'nikmalar</div>
+          <div class="tiny">HTML · CSS · JavaScript · Responsive UI · Animations · Telegram Bot</div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <div style="background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:13px">HTML</div>
+            <div style="background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:13px">CSS</div>
+            <div style="background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:13px">JavaScript</div>
+            <div style="background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:13px">Telegram</div>
+            <div style="background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:13px">Payme</div>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+
+  </main>
+
+  <!-- modal for project -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div class="modal-img"></div>
+          <div class="modal-content">
+            <h3 id="modalTitle"></h3>
+            <div class="tiny" id="modalTag"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="secondary" id="modalClose">Yopish</button>
+          <a class="primary" id="modalAction" href="#" target="_blank">Demo ko'rish</a>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- footer / contact -->
+  <footer id="contact" class="site-footer container">
+    <div style="flex:1;min-width:280px">
+      <h3 style="color:var(--accent);margin-top:0">Xabar qoldiring</h3>
+      <p class="muted">Loyihalar haqida yoki hamkorlik bo'yicha yozing — men 24 soat ichida javob berishga harakat qilaman.</p>
+
+      <form id="contactForm" style="margin-top:12px;display:flex;flex-direction:column;gap:10px;max-width:520px">
+        <input name="name" required placeholder="Ismingiz" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)" />
+        <input name="email" type="email" required placeholder="Email" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)" />
+        <textarea name="message" rows="5" required placeholder="Xabar" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)"></textarea>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="primary" type="submit">Yuborish</button>
+          <div class="tiny muted">Yuborish backend yo'q — demo uchun mailto ishlatiladi</div>
+        </div>
+      </form>
+    </div>
+
+    <div style="width:300px">
+      <h4 style="margin-top:0">Ijtimoiy tarmoqlar</h4>
+      <div class="socials" style="margin-top:8px">
+        <a href="https://t.me/TEDDIYPUBGM1" target="_blank">TG</a>
+        <a href="https://instagram.com" target="_blank">IG</a>
+        <a href="https://youtube.com/@TEDDIYPUBGM" target="_blank">YT</a>
+      </div>
+
+      <div style="margin-top:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px">
+        <div style="font-size:13px;color:var(--muted)">Resume</div>
+        <a class="primary" href="#" style="display:inline-block;margin-top:8px">Resume (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- data ----------
+    const projects = [
+      {id:1,title:'AnsorMed',tag:'Web App',desc:'Tibbiy maslahat platformasi. Foydalanuvchi profil, shifokorlar, va rezervatsiya moduli. React/Vanilla JS aralash frontend demo.',demo:'#'},
+      {id:2,title:'Calcylator',tag:'Utility',desc:'Oddiy va kuchli hisoblash ilovasi, urmli UI va kengaytirilgan funksiyalar (history, memory).',demo:'#'},
+      {id:3,title:'To Do',tag:'Productivity',desc:'Vazifalarni qo`shish, tartiblash va kategoriyalarga ajratish. LokalStorage bilan saqlash.',demo:'#'},
+      {id:4,title:'Telegram',tag:'Bot',desc:'Telegram botlari: UC sotish va to`lovlarni tekshirish — Payme/Click integratsiyalari bilan.',demo:'#'},
+      {id:5,title:'Instagram',tag:'Design',desc:'Brend uchun Instagram sahifa dizayni va kontent rejalashtirish.',demo:'#'},
+      {id:6,title:'YouTube',tag:'Media',desc:'TEDDIY PUBGM uchun 5 daqiqalik taqdimot videolari va kanal uchun grafik dizayn.',demo:'#'}
+    ];
+
+    // ---------- render projects ----------
+    const grid = document.getElementById('projectsGrid');
+    projects.forEach(p => {
+      const el = document.createElement('div');
+      el.className = 'project-card reveal';
+      el.innerHTML = `<div class="project-tag">${p.tag}</div><h3>${p.title}</h3><p>${p.desc}</p>`;
+      el.addEventListener('click', ()=> openModal(p));
+      grid.appendChild(el);
+    });
+
+    // ---------- modal ----------
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalTag = document.getElementById('modalTag');
+    const modalAction = document.getElementById('modalAction');
+    document.getElementById('modalClose').onclick = closeModal;
+    modal.onclick = (e)=>{ if(e.target===modal) closeModal(); }
+
+    function openModal(p){
+      modalTitle.textContent = p.title;
+      modalBody.textContent = p.desc + '\n\nTexnologiyalar: HTML, CSS, JS. Agar xohlasangiz, demo va kodni yuboraman.';
+      modalTag.textContent = p.tag;
+      modalAction.href = p.demo;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+
+    // ---------- typing effect ----------
+    const typedEl = document.getElementById('typed');
+    const words = ['Frontend Developer','Animator','UI/UX Enthusiast','Telegram Bot Maker'];
+    let wi=0, ci=0;
+    function type(){
+      const w = words[wi];
+      typedEl.textContent = w.slice(0, ci+1);
+      ci++;
+      if(ci===w.length){ setTimeout(()=>{ erase(); },900); return; }
+      setTimeout(type,80 + Math.random()*60);
+    }
+    function erase(){
+      const w = words[wi];
+      typedEl.textContent = w.slice(0, ci-1);
+      ci--;
+      if(ci===0){ wi = (wi+1)%words.length; setTimeout(type,200); return; }
+      setTimeout(erase,40);
+    }
+    setTimeout(type,600);
+
+    // ---------- reveal on scroll ----------
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{ if(ent.isIntersecting) ent.target.classList.add('show'); });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // modal escape key
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+    // dark/light toggle (simple demo switching variables)
+    const themeBtn = document.getElementById('themeToggle');
+    let dark=true;
+    themeBtn.addEventListener('click', ()=>{
+      dark = !dark;
+      if(!dark){
+        document.documentElement.style.setProperty('--bg-1', '#f6f8ff');
+        document.documentElement.style.setProperty('--bg-2', '#e9eefc');
+        document.documentElement.style.setProperty('--text', '#021124');
+        document.documentElement.style.setProperty('--muted', '#304156');
+        themeBtn.textContent = 'Light';
+      } else {
+        document.documentElement.style.setProperty('--bg-1', '#081021');
+        document.documentElement.style.setProperty('--bg-2', '#0f2a44');
+        document.documentElement.style.setProperty('--text', '#e6f0ff');
+        document.documentElement.style.setProperty('--muted', '#a7b3c9');
+        themeBtn.textContent = 'Dark';
+      }
+    });
+
+    // contact form (demo: open mailto)
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const name = encodeURIComponent(f.get('name'));
+      const mail = encodeURIComponent(f.get('email'));
+      const message = encodeURIComponent(f.get('message'));
+      const subject = encodeURIComponent('Portfolio contact from '+name);
+      const body = `Name: ${name}%0AEmail: ${mail}%0A%0AMessage:%0A${message}`;
+      window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${body}`;
+    });
+
+    // tiny animation: floating shapes
+    // (could be extended with canvas particles)
+  </script>
+
+</body>
+</html>
